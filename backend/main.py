@@ -18,15 +18,6 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.include_router(upload_router)
-app.include_router(projects_router)
-app.include_router(analysis_router)
-app.include_router(analyses_router)
-app.include_router(bugs_router)
-app.include_router(dashboard_router)
-app.include_router(health_router)
-app.include_router(insights_router)
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -35,10 +26,20 @@ app.add_middleware(
         "http://localhost:5174",
         "http://127.0.0.1:5174",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(upload_router)
+app.include_router(projects_router)
+app.include_router(analysis_router)
+app.include_router(analyses_router)
+app.include_router(bugs_router)
+app.include_router(dashboard_router)
+app.include_router(health_router)
+app.include_router(insights_router)
 
 
 @app.get("/")
